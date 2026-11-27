@@ -1,6 +1,6 @@
 import ProductRow from "./ProductRow.jsx";
 
-export default function ProductTable({ products }) {
+export default function ProductTable({ products, categoryMap, onDelete }) {
   return (
     <table data-testid="product-table" className="product-table">
       <thead>
@@ -17,7 +17,12 @@ export default function ProductTable({ products }) {
 
       <tbody>
         {products.map((product) => (
-          <ProductRow key={product.id} product={product} />
+          <ProductRow
+            key={product.id}
+            product={product}
+            categoryMap={categoryMap}
+            onDelete={onDelete}
+          />
         ))}
       </tbody>
     </table>

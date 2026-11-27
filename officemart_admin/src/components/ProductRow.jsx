@@ -1,11 +1,17 @@
+import { useNavigate } from "react-router-dom";
 import { categoryNames } from "../data/sample";
 
-export default function ProductRow({ product }) {
+export default function ProductRow({ product, categoryMap, onDelete }) {
+  const navigate = useNavigate();
   // 1. Định dạng giá
   const formattedPrice =
     new Intl.NumberFormat("vi-VN").format(product.price) + " ₫";
   // 2. Kiểm tra trạng thái active hay inactive
   const isActive = product.status === "active";
+  const categoryLabel =
+    (categoryMap && categoryMap[product.category]) ||
+    categoryNames[product.category] ||
+    product.category;
 
   return (
     <tr data-testid="product-row">
@@ -15,10 +21,8 @@ export default function ProductRow({ product }) {
       {/* Cột 2: SKU */}
       <td data-label="SKU">{product.sku}</td>
 
-      {/* Cột 3: Danh mục (đổi "keyboard" -> "Bàn phím" nhờ categoryNames) */}
-      <td data-label="Danh mục">
-        {categoryNames[product.category] || product.category}
-      </td>
+      {/* Cột 3: Danh mục */}
+      <td data-label="Danh mục">{categoryLabel}</td>
 
       {/* Cột 4: Giá */}
       <td data-label="Giá">{formattedPrice}</td>
@@ -45,13 +49,19 @@ export default function ProductRow({ product }) {
       {/* Cột 7: Thao tác */}
       <td data-label="Thao tác">
         <div className="actions">
-          <button type="button" data-testid="edit-button" className="btn-edit">
+          <button
+            type="button"
+            data-testid="edit-button"
+            className="btn-edit"
+            onClick={() => navigate(`/products/${product.id}/edit`)}
+          >
             Sửa
           </button>
           <button
             type="button"
             data-testid="delete-button"
             className="btn-delete"
+            onClick={() => onDelete && onDelete(product)}
           >
             Xoá
           </button>
